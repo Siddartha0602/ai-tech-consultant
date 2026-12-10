@@ -1,0 +1,3 @@
+Client: On provider profiles, we need a contact form that sends inquiries directly to the provider.
+Client: We also want admins to approve new listings before they appear publicly.
+Consultant: Those map cleanly to standard directory settings and moderation controls.

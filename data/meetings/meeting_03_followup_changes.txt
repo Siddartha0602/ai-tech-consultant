@@ -1,0 +1,3 @@
+Client: Actually, let's drop the custom badge animation from meeting 1.
+Client: We want a custom ERP integration and a full homepage redesign added now.
+Client: Also add a built-in search radius filter for nearby providers.

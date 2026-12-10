@@ -1,0 +1,4 @@
+Client: We run a regional service directory and want visitors to filter providers by city and category.
+Client: We also want members to get an email receipt when they sign up for a paid plan.
+Consultant: Let's check existing platform settings first before writing custom code.
+Client: Keep our launch budget lean and focus on core workflows first.

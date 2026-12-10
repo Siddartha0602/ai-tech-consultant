@@ -1,0 +1,3 @@
+$t1 = Get-Content "C:\Users\Siddu Ravali\OneDrive\Desktop\ai-tech-consultant\data\meetings\meeting_01_initial_scope.txt" -Raw
+$uri1 = "http://localhost:8003/scope/initial?project_id=proj_dir_01&transcript=" + [uri]::EscapeDataString($t1)
+Invoke-RestMethod -Method Post -Uri $uri1
