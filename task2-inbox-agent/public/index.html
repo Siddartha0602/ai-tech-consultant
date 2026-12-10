@@ -1,108 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Tech Consultant Console</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
-    .container { max-width: 1100px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-    h1 { margin: 0; font-size: 1.35rem; }
-    .status-bar { display: flex; gap: 12px; font-size: 0.85rem; }
-    .badge { padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-    .tab { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; }
-    .tab.active { border-color: var(--accent); background: #0c4a6e; }
-    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-    .panel.active { display: block; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 6px; }
-    input, textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); }
-    textarea { min-height: 110px; resize: vertical; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    button.primary { margin-top: 14px; padding: 10px 18px; border-radius: 8px; border: none; background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer; }
-    button.secondary { margin-top: 14px; margin-left: 8px; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
-    pre { background: #020617; border: 1px solid var(--border); padding: 14px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; font-size: 0.88rem; margin-top: 16px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>AI Tech Consultant — Operations Console</h1>
-      <div class="status-bar">
-        <span class="badge" id="st-t1">Task 1 (:8001): Checking...</span>
-        <span class="badge" id="st-t2">Task 2 (:8002): Online</span>
-        <span class="badge" id="st-t3">Task 3 (:8003): Checking...</span>
-      </div>
-    </header>
+<script>
+    const KB_BASE_URL = localStorage.getItem("KB_BASE_URL") || "http://localhost:8001";
+    const SCOPE_BASE_URL = localStorage.getItem("SCOPE_BASE_URL") || "http://localhost:8003";
 
-    <div class="tabs">
-      <button class="tab active" onclick="showTab('inbox', this)">Task 2: Inbox Reply Agent</button>
-      <button class="tab" onclick="showTab('kb', this)">Task 1: Knowledge Brain</button>
-      <button class="tab" onclick="showTab('scope', this)">Task 3: Project Scoper</button>
-    </div>
-
-    <!-- TASK 2 PANEL -->
-    <section id="panel-inbox" class="panel active">
-      <h2>Customer Email Triage & Draft Generator</h2>
-      <div class="row">
-        <div>
-          <label>Sender Name</label>
-          <input id="em-name" value="Maya Patel" />
-        </div>
-        <div>
-          <label>Sender Email</label>
-          <input id="em-from" value="maya@clientdomain.com" />
-        </div>
-      </div>
-      <label>Subject</label>
-      <input id="em-subject" value="How to add custom profile fields?" />
-      <label>Email Body</label>
-      <textarea id="em-body">Hi team, how do we add custom member profile fields for our directory signups?</textarea>
-      <button class="primary" onclick="runInboxDraft()">Generate Reply Draft</button>
-      <pre id="out-inbox">Click "Generate Reply Draft" to query Task 2 + Task 1...</pre>
-    </section>
-
-    <!-- TASK 1 PANEL -->
-    <section id="panel-kb" class="panel">
-      <h2>Knowledge Brain Sync & Q&A</h2>
-      <label>Ask Knowledge Base</label>
-      <input id="kb-question" value="How do I customize a form or member profile field?" />
-      <button class="primary" onclick="askKb()">Ask Knowledge Brain</button>
-      <button class="secondary" onclick="syncKb()">Run Sitemap Sync</button>
-      <pre id="out-kb">Ready.</pre>
-    </section>
-
-    <!-- TASK 3 PANEL -->
-    <section id="panel-scope" class="panel">
-      <h2>Client Discovery & Scope Generator</h2>
-      <div class="row">
-        <div>
-          <label>Project ID</label>
-          <input id="sc-id" value="proj_dir_01" />
-        </div>
-      </div>
-      <label>Meeting Transcript</label>
-      <textarea id="sc-transcript">Client: We run a regional service directory and want visitors to filter providers by city and category.
-Client: We also want members to get an email receipt when they sign up for a paid plan.</textarea>
-      <button class="primary" onclick="createScope()">Generate Initial Scope</button>
-      <button class="secondary" onclick="approveScope()">Approve Scope (Human Gate)</button>
-      <pre id="out-scope">Ready.</pre>
-    </section>
-  </div>
-
-  <script>
     function showTab(name, btn) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -112,34 +11,45 @@ Client: We also want members to get an email receipt when they sign up for a pai
 
     async function checkHealth() {
       try {
-        const r1 = await fetch("http://localhost:8001/health");
-        document.getElementById("st-t1").textContent = r1.ok ? "Task 1 (:8001): Online" : "Task 1 (:8001): Error";
+        const r1 = await fetch(`${KB_BASE_URL}/health`);
+        document.getElementById("st-t1").textContent = r1.ok ? "Task 1: Online" : "Task 1: Error";
       } catch {
-        document.getElementById("st-t1").textContent = "Task 1 (:8001): Offline";
+        document.getElementById("st-t1").textContent = "Task 1: Offline";
       }
       try {
-        const r3 = await fetch("http://localhost:8003/openapi.json");
-        document.getElementById("st-t3").textContent = r3.ok ? "Task 3 (:8003): Online" : "Task 3 (:8003): Error";
+        const r3 = await fetch(`${SCOPE_BASE_URL}/openapi.json`);
+        document.getElementById("st-t3").textContent = r3.ok ? "Task 3: Online" : "Task 3: Error";
       } catch {
-        document.getElementById("st-t3").textContent = "Task 3 (:8003): Offline";
+        document.getElementById("st-t3").textContent = "Task 3: Offline";
       }
     }
 
     async function runInboxDraft() {
       const out = document.getElementById("out-inbox");
       out.textContent = "Generating draft...";
+      const name = document.getElementById("em-name").value || "Client";
+      const subject = document.getElementById("em-subject").value || "General inquiry";
+      const body = document.getElementById("em-body").value || "";
+      const question = `${subject} ${body}`.trim();
+
       try {
-        const res = await fetch("/api/draft", {
+        const res = await fetch(`${KB_BASE_URL}/ask`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            senderName: document.getElementById("em-name").value,
-            from: document.getElementById("em-from").value,
-            subject: document.getElementById("em-subject").value,
-            body: document.getElementById("em-body").value
-          })
+          body: JSON.stringify({ question })
         });
-        out.textContent = JSON.stringify(await res.json(), null, 2);
+        const kbData = await res.json();
+        const draft = kbData.answered
+          ? `Hi ${name},\n\n${kbData.answer || ""}`
+          : `Hi ${name},\n\nThanks for reaching out about "${subject}". Our team is reviewing this and will follow up shortly.`;
+
+        out.textContent = JSON.stringify({
+          from: document.getElementById("em-from").value,
+          draft,
+          canAutoSend: false,
+          citations: kbData.citations || [],
+          escalationTaskId: kbData.escalation_task_id || null
+        }, null, 2);
       } catch (e) {
         out.textContent = "Error: " + e.message;
       }
@@ -149,7 +59,7 @@ Client: We also want members to get an email receipt when they sign up for a pai
       const out = document.getElementById("out-kb");
       out.textContent = "Searching knowledge base...";
       try {
-        const res = await fetch("http://localhost:8001/ask", {
+        const res = await fetch(`${KB_BASE_URL}/ask`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question: document.getElementById("kb-question").value })
@@ -164,7 +74,7 @@ Client: We also want members to get an email receipt when they sign up for a pai
       const out = document.getElementById("out-kb");
       out.textContent = "Syncing sitemap (this may take a few seconds)...";
       try {
-        const res = await fetch("http://localhost:8001/sync", {
+        const res = await fetch(`${KB_BASE_URL}/sync`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -185,7 +95,7 @@ Client: We also want members to get an email receipt when they sign up for a pai
       const pid = encodeURIComponent(document.getElementById("sc-id").value);
       const tr = encodeURIComponent(document.getElementById("sc-transcript").value);
       try {
-        const res = await fetch(`http://localhost:8003/scope/initial?project_id=${pid}&transcript=${tr}`, {
+        const res = await fetch(`${SCOPE_BASE_URL}/scope/initial?project_id=${pid}&transcript=${tr}`, {
           method: "POST"
         });
         out.textContent = JSON.stringify(await res.json(), null, 2);
@@ -198,7 +108,7 @@ Client: We also want members to get an email receipt when they sign up for a pai
       const out = document.getElementById("out-scope");
       const pid = encodeURIComponent(document.getElementById("sc-id").value);
       try {
-        const res = await fetch(`http://localhost:8003/scope/${pid}/approve`, { method: "POST" });
+        const res = await fetch(`${SCOPE_BASE_URL}/scope/${pid}/approve`, { method: "POST" });
         out.textContent = JSON.stringify(await res.json(), null, 2);
       } catch (e) {
         out.textContent = "Error: " + e.message;
@@ -207,5 +117,3 @@ Client: We also want members to get an email receipt when they sign up for a pai
 
     checkHealth();
   </script>
-</body>
-</html>
