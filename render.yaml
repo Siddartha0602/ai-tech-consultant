@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ai-tech-consultant-kb
+    runtime: python
+    rootDir: task1-knowledge-brain
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+  - type: web
+    name: ai-tech-consultant-scope
+    runtime: python
+    rootDir: task3-scope-agent
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: KNOWLEDGE_BRAIN_URL
+        sync: false
+
+  - type: web
+    name: ai-tech-consultant-ui
+    runtime: node
+    rootDir: task2-inbox-agent
+    buildCommand: npm install && npm run build
+    startCommand: npm run web
